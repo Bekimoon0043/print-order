@@ -1,0 +1,16 @@
+{
+  "name": "Studio Print",
+  "tagline": { "en": "Drawings, plans and presentation boards, printed and delivered." },
+  "pickupAddress": { "en": "Add your studio address in config/shop.json" },
+  "contactPhone": "",
+
+  "maxFiles": 8,
+  "maxFileMB": 45,
+  "maxCopies": 500,
+  "maxPages": 2000,
+
+  "unpaidRetentionHours": 72,
+  "paidRetentionDays": 14,
+  "maxPendingStorageMB": 500,
+  "ordersPerHourPerIp": 10
+}
