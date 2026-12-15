@@ -1,0 +1,33 @@
+{
+  "currency": "ETB",
+  "minimumOrder": 50,
+  "duplexDiscountPercent": 10,
+
+  "papers": [
+    { "id": "a4-plain",  "group": { "en": "Documents" }, "label": { "en": "A4 plain, 80 gsm" },   "size": "A4", "bw": 5,   "color": 20,  "duplex": true },
+    { "id": "a3-plain",  "group": { "en": "Documents" }, "label": { "en": "A3 plain, 80 gsm" },   "size": "A3", "bw": 10,  "color": 40,  "duplex": true },
+    { "id": "a4-matte",  "group": { "en": "Presentation" }, "label": { "en": "A4 matte, 170 gsm" },  "size": "A4", "bw": 15,  "color": 35,  "duplex": true },
+    { "id": "a3-matte",  "group": { "en": "Presentation" }, "label": { "en": "A3 matte, 170 gsm" },  "size": "A3", "bw": 30,  "color": 70,  "duplex": true },
+    { "id": "a4-glossy", "group": { "en": "Photo paper" },  "label": { "en": "A4 glossy photo" },    "size": "A4", "bw": null, "color": 50,  "duplex": false },
+    { "id": "a3-glossy", "group": { "en": "Photo paper" },  "label": { "en": "A3 glossy photo" },    "size": "A3", "bw": null, "color": 95,  "duplex": false },
+    { "id": "a2-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A2 plotter paper" }, "size": "A2", "bw": 60,  "color": 140, "duplex": false },
+    { "id": "a1-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A1 plotter paper" }, "size": "A1", "bw": 110, "color": 260, "duplex": false },
+    { "id": "a0-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A0 plotter paper" }, "size": "A0", "bw": 200, "color": 480, "duplex": false },
+    { "id": "a2-blue",   "group": { "en": "Blueprint" }, "label": { "en": "A2 blueprint" }, "size": "A2", "bw": 90,  "color": null, "duplex": false, "bwLabel": { "en": "Blueprint" } },
+    { "id": "a1-blue",   "group": { "en": "Blueprint" }, "label": { "en": "A1 blueprint" }, "size": "A1", "bw": 160, "color": null, "duplex": false, "bwLabel": { "en": "Blueprint" } }
+  ],
+
+  "extras": [
+    { "id": "staple",     "label": { "en": "Staple" },          "per": "copy",  "group": "binding", "prices": { "A4": 5,  "A3": 8 } },
+    { "id": "spiral",     "label": { "en": "Spiral binding" },  "per": "copy",  "group": "binding", "prices": { "A4": 60, "A3": 110 } },
+    { "id": "hardcover",  "label": { "en": "Hard cover binding" }, "per": "copy", "group": "binding", "prices": { "A4": 250, "A3": 400 } },
+    { "id": "lamination", "label": { "en": "Lamination" },      "per": "sheet", "prices": { "A4": 40, "A3": 70, "A2": 150 } },
+    { "id": "folding",    "label": { "en": "Fold drawings to A4" }, "per": "sheet", "prices": { "A2": 10, "A1": 15, "A0": 25 } }
+  ],
+
+  "delivery": [
+    { "id": "pickup",   "label": { "en": "Pick up at the studio" },     "price": 0 },
+    { "id": "addis",    "label": { "en": "Delivery in Addis Ababa" },   "price": 200 },
+    { "id": "regional", "label": { "en": "Delivery to another city" },  "price": 450 }
+  ]
+}
