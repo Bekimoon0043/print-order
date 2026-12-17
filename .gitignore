@@ -3,4 +3,8 @@ dist/
 .wrangler/
 .dev.vars
 .demo/
+.data/
+.test-data/
+.tools/
+.reference/
 *.log

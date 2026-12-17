@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: print-order
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: print-order-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 26.8.1
+      - key: PAYMENT_PROVIDER
+        value: cheki
+      - key: DEMO_MODE
+        value: "false"
+      - key: STORAGE_MODE
+        value: filesystem
+      - key: FILE_STORAGE_DIR
+        value: /var/data/print-order
+      - key: CHEKI_API_URL
+        value: https://cheki.et
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

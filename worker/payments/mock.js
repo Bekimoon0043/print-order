@@ -4,8 +4,6 @@ export async function createPayment({ orderId, amount, currency, returnUrl }) {
   return { provider: 'mock', payUrl, providerRef: `mock_${orderId}` };
 }
 
-export async function handleWebhook(request, env) {
-  return new Response(JSON.stringify({ ok: true, provider: 'mock' }), {
-    headers: { 'content-type': 'application/json' },
-  });
+export async function handleWebhook() {
+  return new Response(JSON.stringify({ error: 'Not found' }), { status: 404 });
 }

@@ -1,8 +1,9 @@
 {
   "name": "Studio Print",
   "tagline": { "en": "Drawings, plans and presentation boards, printed and delivered." },
-  "pickupAddress": { "en": "Add your studio address in config/shop.json" },
+  "pickupAddress": { "en": "BEKOJI" },
   "contactPhone": "",
+  "telegramUsername": "Abri1225",
 
   "maxFiles": 8,
   "maxFileMB": 45,

@@ -10,6 +10,13 @@
   },
   "triggers": { "crons": ["*/10 * * * *"] },
   "observability": { "enabled": true },
-  // "mock" = fake payments for testing. Change to "chapa" to take real money.
-  "vars": { "PAYMENT_PROVIDER": "mock" }
+  // "mock" = fake payments, "cheki" = CBE/Telebirr receipts, "chapa" = card checkout.
+  "vars": { "PAYMENT_PROVIDER": "cheki", "DEMO_MODE": "false" },
+  "env": {
+    "demo": {
+      "name": "print-order",
+      "triggers": { "crons": [] },
+      "vars": { "PAYMENT_PROVIDER": "cheki", "DEMO_MODE": "true" }
+    }
+  }
 }
