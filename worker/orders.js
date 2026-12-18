@@ -320,7 +320,7 @@ async function cleanupOrder(env, order, finalStatus) {
   }
 }
 
-export async function runScheduled(env, shop) {
+export async function runScheduled(env, shop, pricing) {
   const now = new Date().toISOString();
   let orders;
   if (isDemo(env)) {
@@ -351,7 +351,7 @@ export async function runScheduled(env, shop) {
       && ['pending', 'failed'].includes(order.notification_status)
       && Number(order.notification_attempts) < 10
       && new Date(order.expires_at) >= new Date()) {
-      await markOrderPaid(env, order.id, shop, (await import('../config/pricing.json', { with: { type: 'json' } })).default);
+      await markOrderPaid(env, order.id, shop, pricing);
     }
   }
   return { ok: true };

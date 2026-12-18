@@ -14,12 +14,20 @@ services:
       - key: DEMO_MODE
         value: "false"
       - key: STORAGE_MODE
-        value: filesystem
-      - key: FILE_STORAGE_DIR
-        value: /tmp/print-order
+        value: supabase
+      - key: CONFIG_FROM_DB
+        value: "true"
       - key: CHEKI_API_URL
         value: https://cheki.et
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
       - key: TELEGRAM_BOT_TOKEN
         sync: false
       - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_SECRET
         sync: false

@@ -1,5 +1,3 @@
-import paymentConfig from '../../config/payments.json' with { type: 'json' };
-
 export class ReceiptError extends Error {
   constructor(status, message, fallbackUrl = null) {
     super(message);
@@ -20,7 +18,7 @@ export async function createPayment({ orderId, returnUrl }) {
 const normalizedName = (value) => String(value || '').normalize('NFKC').toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
 const digits = (value) => String(value || '').replace(/\D/g, '');
 
-function validateReceipt(result, order, bank) {
+function validateReceipt(result, order, bank, paymentConfig) {
   if (!result.verified) throw new ReceiptError(422, 'The bank did not confirm this receipt. Check the reference and try again.');
   if (result.bankCode && result.bankCode !== bank) throw new ReceiptError(422, 'The receipt belongs to a different payment method.');
   if (!Number.isFinite(Number(result.amount)) || Math.abs(Number(result.amount) - Number(order.total)) > 0.01) {
@@ -41,7 +39,7 @@ function validateReceipt(result, order, bank) {
   if (!result.reference) throw new ReceiptError(422, 'The verified receipt did not include a transaction reference.');
 }
 
-export async function verifyReceipt(order, { bank, reference }, env) {
+export async function verifyReceipt(order, { bank, reference }, env, paymentConfig) {
   if (!['cbe', 'telebirr'].includes(bank)) throw new ReceiptError(400, 'Choose CBE or Telebirr.');
   const cleanReference = String(reference || '').trim();
   if (!cleanReference || cleanReference.length > 500) throw new ReceiptError(400, 'Enter a valid receipt reference or share link.');
@@ -77,7 +75,7 @@ export async function verifyReceipt(order, { bank, reference }, env) {
       result.fallbackUrl || null,
     );
   }
-  validateReceipt(result, order, bank);
+  validateReceipt(result, order, bank, paymentConfig);
   return {
     providerRef: `cheki:${bank}:${String(result.reference).toUpperCase()}`,
     receipt: {

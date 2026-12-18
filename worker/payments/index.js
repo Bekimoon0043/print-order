@@ -24,10 +24,10 @@ export async function verifyPayment(order, env) {
   return provider.verifyPayment(order, env);
 }
 
-export async function verifyReceipt(order, input, env) {
+export async function verifyReceipt(order, input, env, paymentConfig) {
   if (env.PAYMENT_PROVIDER !== 'cheki') throw new Error('Receipt payments are not enabled');
   const provider = await import('./cheki.js');
-  return provider.verifyReceipt(order, input, env);
+  return provider.verifyReceipt(order, input, env, paymentConfig);
 }
 
 export { providerName };

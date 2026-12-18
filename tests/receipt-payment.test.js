@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../worker/index.js';
 import { verifyReceipt } from '../worker/payments/cheki.js';
+import paymentConfig from '../config/payments.json';
 
 const env = { DEMO_MODE: 'true', PAYMENT_PROVIDER: 'cheki', CHEKI_API_URL: 'https://cheki.test' };
 const origin = 'http://localhost:8787';
@@ -83,17 +84,17 @@ describe('receipt payment flow', () => {
 
   it('rejects a different receiving account', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => verifiedReceipt({ receiverAccount: '1****9999' })));
-    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'cbe', reference: 'FT26TEST01' }, env))
+    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'cbe', reference: 'FT26TEST01' }, env, paymentConfig))
       .rejects.toMatchObject({ status: 422 });
   });
 
   it('rejects missing amounts and recipient names', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => verifiedReceipt({ amount: undefined })));
-    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'cbe', reference: 'FT26TEST01' }, env))
+    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'cbe', reference: 'FT26TEST01' }, env, paymentConfig))
       .rejects.toMatchObject({ status: 422 });
 
     vi.stubGlobal('fetch', vi.fn(async () => verifiedReceipt({ receiverName: undefined })));
-    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'cbe', reference: 'FT26TEST01' }, env))
+    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'cbe', reference: 'FT26TEST01' }, env, paymentConfig))
       .rejects.toMatchObject({ status: 422 });
   });
 
@@ -104,7 +105,7 @@ describe('receipt payment flow', () => {
       receiverName: 'Abreham',
       receiverAccount: '0****9247',
     })));
-    const result = await verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'telebirr', reference: 'DET123' }, env);
+    const result = await verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'telebirr', reference: 'DET123' }, env, paymentConfig);
     expect(result.receipt.verified).toBe(true);
     expect(result.providerRef).toBe('cheki:telebirr:DET123');
   });
@@ -115,7 +116,7 @@ describe('receipt payment flow', () => {
       status: 502,
       json: async () => ({ error: 'Telebirr requires a local relay', fallbackUrl: 'https://transactioninfo.ethiotelecom.et/receipt/DET123' }),
     })));
-    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'telebirr', reference: 'DET123' }, env))
+    await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'telebirr', reference: 'DET123' }, env, paymentConfig))
       .rejects.toMatchObject({ status: 502, fallbackUrl: 'https://transactioninfo.ethiotelecom.et/receipt/DET123' });
   });
 });

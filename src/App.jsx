@@ -3,6 +3,7 @@ import shopConfig from '../config/shop.json';
 import pricingConfig from '../config/pricing.json';
 import paymentConfig from '../config/payments.json';
 import OrderBuilder from './components/OrderBuilder.jsx';
+import AdminPage from './components/AdminPage.jsx';
 import { MockPay, ReceiptPay, Success } from './components/PaymentPages.jsx';
 
 export default function App() {
@@ -27,13 +28,14 @@ export default function App() {
         <nav>
           <a href="/#order">Order prints</a>
           <a href="/#how-it-works">How it works</a>
+          <a href="/admin">Admin</a>
           <a className="telegram-link" href={telegramUrl} target="_blank" rel="noreferrer">
             <span>↗</span> @{config.shop.telegramUsername}
           </a>
         </nav>
       </header>
 
-      {path === '/mock-pay' ? <MockPay shop={config.shop} /> : path === '/receipt-pay' ? <ReceiptPay shop={config.shop} payments={config.paymentMethods} /> : path === '/success' ? <Success shop={config.shop} /> : (
+      {path === '/admin' ? <AdminPage /> : path === '/mock-pay' ? <MockPay shop={config.shop} /> : path === '/receipt-pay' ? <ReceiptPay shop={config.shop} payments={config.paymentMethods} /> : path === '/success' ? <Success shop={config.shop} /> : (
         <>
           <main>
             <section className="hero">

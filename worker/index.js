@@ -1,6 +1,4 @@
-import shop from '../config/shop.json' with { type: 'json' };
-import pricing from '../config/pricing.json' with { type: 'json' };
-import paymentConfig from '../config/payments.json' with { type: 'json' };
+import { getConfig } from './config.js';
 import { validateOrder } from '../shared/validation.js';
 import { calculatePrice } from '../shared/pricing.js';
 import {
@@ -15,6 +13,7 @@ import {
 } from './orders.js';
 import { handleWebhook, verifyPayment, verifyReceipt, providerName } from './payments/index.js';
 import { uploadStoredFile, downloadStoredFile } from './storage.js';
+import { handleAdminRequest } from './admin.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status,
@@ -35,6 +34,11 @@ export default {
     if (!url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
 
     try {
+      const adminResponse = await handleAdminRequest(request, env, url);
+      if (adminResponse) return adminResponse;
+
+      const { shop, pricing, payments: paymentConfig } = await getConfig(env);
+
       if (url.pathname === '/api/health' && request.method === 'GET') {
         return json({
           ok: true,
@@ -86,7 +90,7 @@ export default {
         if (!['awaiting_payment', 'payment_failed'].includes(order.status)) {
           throw new HttpError(409, 'This order is not ready for payment verification');
         }
-        const verification = await verifyReceipt(order, await request.json(), env);
+        const verification = await verifyReceipt(order, await request.json(), env, paymentConfig);
         await assertPaymentRefUnused(env, verification.providerRef, order.id);
         const paid = await markOrderPaid(env, match[1], shop, pricing, verification.providerRef, verification.receipt);
         return json({ ...paid, receipt: verification.receipt });
@@ -141,6 +145,7 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runScheduled(env, shop));
+    const { shop, pricing } = await getConfig(env);
+    ctx.waitUntil(runScheduled(env, shop, pricing));
   },
 };

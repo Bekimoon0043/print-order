@@ -6,7 +6,7 @@ and pay. The owner then gets the order and the files in Telegram.
 | Part | Runs on | Cost |
 |---|---|---|
 | Website (React, Vite, Tailwind) and API | one Node server on Render or one Cloudflare Worker | Free plans available |
-| Orders and uploaded files | JSON + files on temporary or persistent disk storage | No database server required |
+| Orders and uploaded files | Supabase database and private storage | Free plan |
 | Notifications and attachments | Telegram Bot API | free |
 | Payment | mock (test), CBE/Telebirr receipts through Cheki, or Chapa | Provider fees may apply |
 
@@ -50,7 +50,7 @@ payment, retries, clean-up).
 3. Visit `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and find
    `"chat":{"id":...}`. That number is `TELEGRAM_CHAT_ID` (group IDs start with `-`).
 
-## 2. Optional Supabase storage for Cloudflare
+## 2. Create the Supabase database and storage
 
 1. Make a free project at supabase.com.
 2. **SQL Editor → New query**, paste all of `supabase/schema.sql`, **Run**.
@@ -61,20 +61,18 @@ payment, retries, clean-up).
 
 The repository includes `render.yaml` for a Render Blueprint deployment:
 
-1. Push this repository to GitHub.
+1. Push this repository to GitHub and run all of `supabase/schema.sql` in the Supabase SQL Editor.
 2. Open [Deploy to Render](https://render.com/deploy?repo=https://github.com/Bekimoon0043/print-order)
    and select this repository.
-3. When prompted, enter only `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+3. Enter `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`,
+   `TELEGRAM_CHAT_ID`, `ADMIN_PASSWORD`, and `ADMIN_SECRET` when prompted.
 4. Deploy the web service. Render runs `npm ci && npm run build`, then `npm start`,
    and checks `/api/health`.
 
-No database account or SQL setup is required. The free blueprint stores orders and
-uploads under `/tmp/print-order`. **This storage is temporary:** Render deletes it on
-restart or redeploy, including payment-receipt reuse records. Keep one web-service
-instance so all requests use the same JSON file.
-
-For persistent database-free storage, add a Render persistent disk mounted at
-`/var/data`, use a paid instance type, and set `FILE_STORAGE_DIR=/var/data/print-order`.
+`STORAGE_MODE=supabase` keeps orders and files in Supabase. `CONFIG_FROM_DB=true`
+lets the admin area update prices and settings without another deployment. Use a
+unique admin password of at least 8 characters and a separate long random
+`ADMIN_SECRET` for signing sessions.
 
 `PAYMENT_PROVIDER` is `cheki` and `DEMO_MODE` is `false` in the blueprint. The default
 `CHEKI_API_URL` verifies CBE through cheki.et. For automatic Telebirr verification,
@@ -83,6 +81,21 @@ set `CHEKI_API_URL` to a permanent HTTPS Cheki relay running on an Ethiopian net
 
 To create the service manually, use **New → Web Service**, Node runtime, build command
 `npm ci && npm run build`, and start command `npm start`.
+
+## Admin dashboard
+
+Open `/admin` and sign in with `ADMIN_PASSWORD`. Sessions last 8 hours and use an
+HttpOnly, Secure, SameSite=Strict cookie signed with `ADMIN_SECRET`.
+
+The dashboard provides:
+
+- Latest orders, payment references, fulfillment status, and signed file downloads.
+- Paper types, page prices, finishing options, and delivery charges.
+- Shop identity, pickup address, Telegram username, and upload limits.
+- CBE and Telebirr recipient names and account numbers used by receipt validation.
+
+Configuration is stored in `app_config`. Every save writes the previous and new values
+to `admin_audit`. Customer-facing configuration refreshes within 15 seconds.
 
 ## 3. Deploy to Cloudflare
 

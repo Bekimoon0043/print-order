@@ -34,6 +34,21 @@ create table if not exists public.rate_limits (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.app_config (
+  key text primary key check (key in ('shop', 'pricing', 'payments')),
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.admin_audit (
+  id bigint generated always as identity primary key,
+  action text not null,
+  details jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists admin_audit_created_at_idx on public.admin_audit (created_at desc);
+
 create or replace function public.consume_rate_limit(rate_key text, rate_limit integer)
 returns boolean
 language plpgsql
@@ -56,9 +71,13 @@ $$;
 
 alter table public.orders enable row level security;
 alter table public.rate_limits enable row level security;
+alter table public.app_config enable row level security;
+alter table public.admin_audit enable row level security;
 
 revoke all on table public.orders from anon, authenticated;
 revoke all on table public.rate_limits from anon, authenticated;
+revoke all on table public.app_config from anon, authenticated;
+revoke all on table public.admin_audit from anon, authenticated;
 revoke all on function public.consume_rate_limit(text, integer) from public, anon, authenticated;
 grant execute on function public.consume_rate_limit(text, integer) to service_role;
 
