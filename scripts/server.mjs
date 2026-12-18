@@ -11,7 +11,7 @@ const env = {
   PAYMENT_PROVIDER: process.env.PAYMENT_PROVIDER || 'cheki',
   DEMO_MODE: process.env.DEMO_MODE || 'false',
   STORAGE_MODE: process.env.STORAGE_MODE || 'filesystem',
-  FILE_STORAGE_DIR: process.env.FILE_STORAGE_DIR || (process.env.RENDER ? '/var/data/print-order' : path.join(root, '.data')),
+  FILE_STORAGE_DIR: process.env.FILE_STORAGE_DIR || (process.env.RENDER ? '/tmp/print-order' : path.join(root, '.data')),
 };
 
 const mimeTypes = {

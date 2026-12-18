@@ -5,8 +5,8 @@ and pay. The owner then gets the order and the files in Telegram.
 
 | Part | Runs on | Cost |
 |---|---|---|
-| Website (React, Vite, Tailwind) and API | one Node server on Render or one Cloudflare Worker | Render paid or Cloudflare free |
-| Orders and uploaded files | JSON + files on a Render persistent disk, or Supabase | No database server required |
+| Website (React, Vite, Tailwind) and API | one Node server on Render or one Cloudflare Worker | Free plans available |
+| Orders and uploaded files | JSON + files on temporary or persistent disk storage | No database server required |
 | Notifications and attachments | Telegram Bot API | free |
 | Payment | mock (test), CBE/Telebirr receipts through Cheki, or Chapa | Provider fees may apply |
 
@@ -68,10 +68,13 @@ The repository includes `render.yaml` for a Render Blueprint deployment:
 4. Deploy the web service. Render runs `npm ci && npm run build`, then `npm start`,
    and checks `/api/health`.
 
-No database account or SQL setup is required. The blueprint uses a Starter service with
-a 1 GB persistent disk mounted at `/var/data`. `STORAGE_MODE=filesystem` stores orders
-in `orders.json` and uploads under `files/` on that disk. Keep one web-service instance
-so all requests use the same JSON file. Render persistent disks require a paid service.
+No database account or SQL setup is required. The free blueprint stores orders and
+uploads under `/tmp/print-order`. **This storage is temporary:** Render deletes it on
+restart or redeploy, including payment-receipt reuse records. Keep one web-service
+instance so all requests use the same JSON file.
+
+For persistent database-free storage, add a Render persistent disk mounted at
+`/var/data`, use a paid instance type, and set `FILE_STORAGE_DIR=/var/data/print-order`.
 
 `PAYMENT_PROVIDER` is `cheki` and `DEMO_MODE` is `false` in the blueprint. The default
 `CHEKI_API_URL` verifies CBE through cheki.et. For automatic Telebirr verification,
