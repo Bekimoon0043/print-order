@@ -38,7 +38,7 @@ function verifiedReceipt(patch = {}) {
       reference: 'FT26TEST01',
       amount: 50,
       currency: 'ETB',
-      receiverName: 'ABRAHAM AMARE',
+      receiverName: 'ABREHAM AMARA TEREFE',
       receiverAccount: '1****7024',
       ...patch,
     }),
@@ -95,6 +95,18 @@ describe('receipt payment flow', () => {
     vi.stubGlobal('fetch', vi.fn(async () => verifiedReceipt({ receiverName: undefined })));
     await expect(verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'cbe', reference: 'FT26TEST01' }, env))
       .rejects.toMatchObject({ status: 422 });
+  });
+
+  it('accepts the Telebirr recipient name Abreham', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => verifiedReceipt({
+      bankCode: 'telebirr',
+      reference: 'DET123',
+      receiverName: 'Abreham',
+      receiverAccount: '0****9247',
+    })));
+    const result = await verifyReceipt({ total: 50, currency: 'ETB' }, { bank: 'telebirr', reference: 'DET123' }, env);
+    expect(result.receipt.verified).toBe(true);
+    expect(result.providerRef).toBe('cheki:telebirr:DET123');
   });
 
   it('returns Telebirr fallback details without marking a payment verified', async () => {
