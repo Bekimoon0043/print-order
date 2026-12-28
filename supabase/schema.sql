@@ -57,15 +57,17 @@ set search_path = public
 as $$
 declare
   current_count integer;
+  v_rate_key text := rate_key;
+  v_rate_limit integer := rate_limit;
 begin
   insert into public.rate_limits (rate_key, request_count)
-  values (rate_key, 1)
-  on conflict (rate_key) do update
+  values (v_rate_key, 1)
+  on conflict on constraint rate_limits_pkey do update
     set request_count = public.rate_limits.request_count + 1
-    where public.rate_limits.request_count < rate_limit
+    where public.rate_limits.request_count < v_rate_limit
   returning request_count into current_count;
 
-  return current_count is not null and current_count <= rate_limit;
+  return current_count is not null and current_count <= v_rate_limit;
 end;
 $$;
 
