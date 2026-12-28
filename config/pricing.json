@@ -10,11 +10,11 @@
     { "id": "a3-matte",  "group": { "en": "Presentation" }, "label": { "en": "A3 matte, 170 gsm" },  "size": "A3", "bw": 30,  "color": 70,  "duplex": true },
     { "id": "a4-glossy", "group": { "en": "Photo paper" },  "label": { "en": "A4 glossy photo" },    "size": "A4", "bw": null, "color": 50,  "duplex": false },
     { "id": "a3-glossy", "group": { "en": "Photo paper" },  "label": { "en": "A3 glossy photo" },    "size": "A3", "bw": null, "color": 95,  "duplex": false },
-    { "id": "a2-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A2 plotter paper" }, "size": "A2", "bw": 60,  "color": 140, "duplex": false },
-    { "id": "a1-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A1 plotter paper" }, "size": "A1", "bw": 110, "color": 260, "duplex": false },
+    { "id": "a2-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A2 plotter paper" }, "size": "A2", "bw": 200, "color": 200, "duplex": false },
+    { "id": "a1-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A1 plotter paper" }, "size": "A1", "bw": 400, "color": 400, "duplex": false },
     { "id": "a0-plot",   "group": { "en": "Large drawings" }, "label": { "en": "A0 plotter paper" }, "size": "A0", "bw": 200, "color": 480, "duplex": false },
-    { "id": "a2-blue",   "group": { "en": "Blueprint" }, "label": { "en": "A2 blueprint" }, "size": "A2", "bw": 90,  "color": null, "duplex": false, "bwLabel": { "en": "Blueprint" } },
-    { "id": "a1-blue",   "group": { "en": "Blueprint" }, "label": { "en": "A1 blueprint" }, "size": "A1", "bw": 160, "color": null, "duplex": false, "bwLabel": { "en": "Blueprint" } }
+    { "id": "a2-blue",   "group": { "en": "Blueprint" }, "label": { "en": "A2 blueprint" }, "size": "A2", "bw": 200, "color": null, "duplex": false, "bwLabel": { "en": "Blueprint" } },
+    { "id": "a1-blue",   "group": { "en": "Blueprint" }, "label": { "en": "A1 blueprint" }, "size": "A1", "bw": 400, "color": null, "duplex": false, "bwLabel": { "en": "Blueprint" } }
   ],
 
   "extras": [

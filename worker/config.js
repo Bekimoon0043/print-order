@@ -33,10 +33,14 @@ export async function saveConfig(env, input) {
     headers: { Prefer: 'resolution=merge-duplicates' },
     body: JSON.stringify(rows),
   });
-  await rest(env, 'admin_audit', {
-    method: 'POST',
-    body: JSON.stringify({ action: 'config.updated', details: { previous, next: config } }),
-  });
+  try {
+    await rest(env, 'admin_audit', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'config.updated', details: { previous, next: config } }),
+    });
+  } catch (error) {
+    console.error('Admin audit write failed', error);
+  }
   cache = { time: Date.now(), config };
   return config;
 }

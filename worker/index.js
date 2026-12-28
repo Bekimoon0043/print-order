@@ -137,8 +137,9 @@ export default {
     } catch (error) {
       const status = Number.isInteger(error.status) ? error.status : 500;
       if (status === 500) console.error(error);
+      const adminRequest = url.pathname.startsWith('/api/admin/');
       return json({
-        error: status === 500 ? 'The order could not be processed. Please try again or contact the shop.' : error.message,
+        error: status === 500 && !adminRequest ? 'The order could not be processed. Please try again or contact the shop.' : error.message,
         ...(error.fallbackUrl ? { fallbackUrl: error.fallbackUrl } : {}),
       }, status);
     }

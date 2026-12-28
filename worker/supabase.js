@@ -31,7 +31,8 @@ async function request(env, path, options = {}) {
   }
   if (response.status === 204 || options.method === 'HEAD') return response;
   const type = response.headers.get('content-type') || '';
-  return type.includes('json') ? response.json() : response;
+  const text = await response.clone().text();
+  return type.includes('json') && text ? JSON.parse(text) : response;
 }
 
 export async function rest(env, path, options = {}) {

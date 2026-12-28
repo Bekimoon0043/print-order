@@ -36,6 +36,21 @@ describe('price calculation', () => {
     expect(quote.extrasSubtotal).toBe(160);
   });
 
+  it('uses 200 ETB for A2 and 400 ETB for A1 plotter pages', () => {
+    const a2 = orderWith();
+    a2.files[0].paperId = 'a2-plot';
+    a2.files[0].pages = 1;
+    a2.files[0].copies = 1;
+    expect(calculatePrice(a2, shop, pricing).total).toBe(200);
+
+    const a1 = orderWith();
+    a1.files[0].paperId = 'a1-plot';
+    a1.files[0].pages = 1;
+    a1.files[0].copies = 1;
+    a1.files[0].colorMode = 'color';
+    expect(calculatePrice(a1, shop, pricing).total).toBe(400);
+  });
+
   it('applies the minimum print order before delivery', () => {
     const order = orderWith({ deliveryId: 'addis' });
     order.files[0].pages = 1;
